@@ -42,6 +42,9 @@ def group_subsample(df, target_rows, seed):
     for rtype, share in shares.items():
         part = df[df["revision_type"] == rtype]
         sizes = part.groupby("case_id").size()
+        # pandas<3 required: to_numpy() is a view here, so the shuffle also reorders sizes.index
+        # and the budget is counted with unshuffled sizes. Selection is still whole-group; this is
+        # what produced the 49,250-row Colab subset, and pandas 3 (copy) gives a different subset.
         ids = sizes.index.to_numpy()
         rng.shuffle(ids)
         budget = int(round(target_rows * share))

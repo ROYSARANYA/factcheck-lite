@@ -2,7 +2,7 @@ torch
 transformers
 datasets
 scikit-learn
-pandas
+pandas>=2.2,<3
 numpy
 scipy
 matplotlib

@@ -15,6 +15,7 @@ from common import LABELS
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", default="outputs/l6_contrastive")
+ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
 
 info = json.load(open(f"{args.ckpt}/info.json"))
@@ -42,4 +43,4 @@ gr.Interface(
         ["The research center opened in Chicago in 2018.", "The research center opened in Chicago in 2016."],
         ["The research center opened in Chicago in 2018.", "The research center has around 300 staff."],
     ],
-).launch(share=True)
+).launch(share=args.share)

@@ -20,6 +20,7 @@ import time
 import numpy as np
 import torch
 import torch.nn.functional as F
+import transformers
 from sklearn.metrics import f1_score
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
@@ -226,7 +227,8 @@ def main():
 
         preds, _, _ = predict(model, val, tok, args, head_index, device)
         f1 = f1_score(val["label_id"], preds, average="macro")
-        history.append({"epoch": epoch, "val_macro_f1": f1, "train_minutes": train_min})
+        history.append({"epoch": epoch, "val_macro_f1": f1, "train_minutes": train_min,
+                        "train_examples_per_sec": len(ds) / (60 * train_min)})
         print(f"epoch {epoch}: val macro-F1={f1:.4f} ({train_min:.1f} min)")
         if f1 > best_f1:  # model selection on val macro-F1, not on the pair metrics we report
             best_f1 = f1
@@ -238,12 +240,18 @@ def main():
 
     info = {"model": args.model, "mode": args.mode, "args": vars(args), "history": history,
             "params_millions": sum(p.numel() for p in model.parameters()) / 1e6,
-            "head_index": head_index}
+            "head_index": head_index,
+            "gpu_name": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
+            "torch_version": torch.__version__,
+            "cuda_version": torch.version.cuda,
+            "transformers_version": transformers.__version__}
     for name, df in (("val", val), ("test", test)):
         preds, probs, ms = predict(model, df, tok, args, head_index, device)
         save_predictions(df, preds, probs.tolist(), f"{args.out}/preds_{name}.csv")
         info[f"ms_per_example_{name}"] = ms
         print(f"{name}: macro-F1={f1_score(df['label_id'], preds, average='macro'):.4f}  {ms:.3f} ms/example")
+    if device.type == "cuda":
+        info["peak_gpu_mem_gb"] = torch.cuda.max_memory_allocated() / 1024 ** 3
     save_json(info, f"{args.out}/info.json")
 
 

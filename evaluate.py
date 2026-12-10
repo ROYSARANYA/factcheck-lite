@@ -58,7 +58,7 @@ def main():
     rows = []
     pairs = None
     for run in args.runs:
-        name = os.path.basename(run.rstrip("/"))
+        name = os.path.basename(run.rstrip("/\\"))
         df = pd.read_csv(f"{run}/preds_{args.split}.csv", keep_default_na=False)
         if pairs is None:  # same split for all runs -> build pairs once
             pairs = build_pairs(df)
