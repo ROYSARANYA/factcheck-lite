@@ -1,0 +1,21 @@
+﻿### l6_shuffled (A) vs l6_paired (B)
+pairs: 27,490
+pair consistency A=0.6465  B=0.6458  diff(B-A)=-0.0007
+95% bootstrap CI of diff: [-0.0036, +0.0023]
+McNemar (exact): pairs only A got right=886, only B got right=867, p=0.6673
+-> NOT significant at 0.05
+
+### l6_shuffled (A) vs l6_contrastive_lam0.5 (B)
+pairs: 27,490
+pair consistency A=0.6465  B=0.6485  diff(B-A)=+0.0020
+95% bootstrap CI of diff: [-0.0011, +0.0050]
+McNemar (exact): pairs only A got right=919, only B got right=973, p=0.2230
+-> NOT significant at 0.05
+
+### l6_paired (A) vs l6_contrastive_lam0.5 (B)
+pairs: 27,490
+pair consistency A=0.6458  B=0.6485  diff(B-A)=+0.0027
+95% bootstrap CI of diff: [+0.0006, +0.0047]
+McNemar (exact): pairs only A got right=363, only B got right=436, p=0.0108
+-> significant at 0.05
+

@@ -1,0 +1,10 @@
+# data and trained models (large; regenerate with prepare_data.py / train.py)
+data/
+outputs/
+# environments and caches
+.venv*/
+__pycache__/
+*.pyc
+.gradio/
+.ipynb_checkpoints/
+.DS_Store

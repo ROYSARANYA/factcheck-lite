@@ -1,0 +1,8 @@
+run,label,macro_f1,pair_consistency,seed_pair_consistency_mean,seed_pair_consistency_std,train_examples_per_sec,train_minutes_per_epoch
+tfidf_lr,TF-IDF + LR,0.480,0.166,,,,
+l6_zeroshot,L6 NLI zero-shot,0.517,0.311,,,,
+l6_shuffled,L6 shuffled,0.776,0.645,0.644,0.003,310,2.7
+l6_paired,L6 paired,0.779,0.649,0.649,0.000,310,2.7
+l6_contrastive,L6 contrastive (lambda=0.1),0.779,0.649,,,310,2.7
+l6_contrastive_lam0.5,L6 contrastive (lambda=0.5),0.778,0.650,0.651,0.002,310,2.7
+base_l12_shuffled,Base MiniLM-L12 (no NLI),0.702,0.512,,,,
